@@ -545,32 +545,27 @@ Node* removeNode(Node* root, int id) {
     else if (id > root->claim.id)
         root->right = removeNode(root->right, id);
 
-    else {
-        // الحالة الأولى: لا يوجد ابن شمال
+    else { 
+
         if (root->left == nullptr) {
             Node* r = root->right;
             delete root;
             return r;
         }
 
-        // الحالة الثانية: لا يوجد ابن يمين
         if (root->right == nullptr) {
             Node* l = root->left;
             delete root;
             return l;
         }
 
-        // الحالة الثالثة: يوجد ابنان
-        // نبحث عن أصغر Node في الفرع اليمين
         Node* succ = root->right;
 
         while (succ->left != nullptr)
             succ = succ->left;
 
-        // استبدال بيانات الـ Node
         root->claim = succ->claim;
 
-        // حذف الـ Node القديمة
         root->right =
             removeNode(root->right, succ->claim.id);
     }
